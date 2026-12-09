@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/Task.php';
-require_once __DIR__ . '/TaskStorageInterface.php';
-require_once __DIR__ . '/Exceptions.php';
-
 class TaskRepository implements TaskStorageInterface
 {
     public function __construct(private PDO $pdo) {}
@@ -117,7 +113,7 @@ class TaskRepository implements TaskStorageInterface
     {
         $stmt = $this->pdo->prepare('
             UPDATE tasks 
-            SET is_completed = 1, updated_at = NOW() 
+            SET is_completed = NOT is_completed, updated_at = NOW() 
             WHERE id = :id AND user_id = :user_id
         ');
 
@@ -127,9 +123,7 @@ class TaskRepository implements TaskStorageInterface
         ]);
 
         if ($stmt->rowCount() === 0) {
-            if ($this->findByIdAndUser($id, $userId) === null) {
-                throw new TaskNotFoundException("Завдання з ID {$id} не знайдено або воно належить іншому користувачу.");
-            }
+            throw new TaskNotFoundException("Завдання з ID {$id} не знайдено або воно належить іншому користувачу.");
         }
 
         return true;

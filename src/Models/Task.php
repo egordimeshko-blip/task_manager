@@ -1,8 +1,6 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/TimestampableTrait.php';
-
 class Task
 {
     use TimestampableTrait;
@@ -10,9 +8,9 @@ class Task
     public function __construct(
         public readonly int $id,
         public readonly int $userId,
-        private string      $title,
-        private bool        $isCompleted = false,
-        private ?string     $deadline    = null,
+        public string       $title,
+        public bool         $isCompleted = false,
+        public ?string      $deadline    = null,
     ) {
         if (empty(trim($title))) {
             throw new InvalidArgumentException('Назва завдання не може бути порожньою.');

@@ -10,5 +10,11 @@
         "title": "qwe",
         "isCompleted": false,
         "deadline": "2026-10-24"
+    },
+    {
+        "id": 4,
+        "title": "Підготувати звіт до ЛР №11",
+        "isCompleted": true,
+        "deadline": "2026-12-09"
     }
 ]

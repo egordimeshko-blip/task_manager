@@ -1,25 +1,19 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Базовий клас для всіх доменних помилок у системі управління завданнями.
- */
 class TaskManagerException extends RuntimeException {}
 
-/**
- * Виняток, що виникає при зверненні до завдання за неіснуючим ID.
- */
 class TaskNotFoundException extends TaskManagerException
 {
-    public function __construct(int $taskId)
+    public function __construct(int|string $taskInfo)
     {
-        parent::__construct("Завдання з ідентифікатором #{$taskId} не знайдено.", 404);
+        $message = is_int($taskInfo)
+            ? "Завдання з ідентифікатором #{$taskInfo} не знайдено."
+            : $taskInfo;
+        parent::__construct($message, 404);
     }
 }
 
-/**
- * Виняток валідації вхідних даних (може містити перелік із кількох помилок).
- */
 class ValidationException extends TaskManagerException
 {
     /** @var string[] */
@@ -32,8 +26,6 @@ class ValidationException extends TaskManagerException
     }
 
     /**
-     * Повертає масив текстових повідомлень про помилки.
-     *
      * @return string[]
      */
     public function getErrors(): array
